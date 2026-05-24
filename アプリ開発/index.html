@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>成果記録</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Daily Achievement Log</p>
+          <h1>成果記録</h1>
+        </div>
+        <button class="primary-action" id="new-record-button" type="button">
+          <span aria-hidden="true">＋</span>
+          新規記録
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="list-panel" aria-labelledby="record-list-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Records</p>
+              <h2 id="record-list-title">記録一覧</h2>
+            </div>
+            <select id="category-filter" aria-label="カテゴリーで絞り込み"></select>
+          </div>
+
+          <div class="stats-row" aria-live="polite">
+            <span id="record-count">0件</span>
+            <span id="active-filter">すべて</span>
+          </div>
+
+          <div class="record-list" id="record-list"></div>
+        </section>
+
+        <section class="detail-panel" id="detail-panel" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <template id="record-card-template">
+      <article class="record-card">
+        <button class="record-main" type="button">
+          <span class="category-chip"></span>
+          <strong class="record-title"></strong>
+          <span class="record-date"></span>
+          <span class="record-preview"></span>
+        </button>
+        <div class="record-actions" aria-label="記録操作">
+          <button class="icon-button edit-card-button" type="button" aria-label="編集">✎</button>
+          <button class="icon-button delete-card-button" type="button" aria-label="削除">×</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="detail-template">
+      <article class="detail-content">
+        <div class="detail-topline">
+          <span class="category-chip detail-category"></span>
+          <span class="detail-date"></span>
+        </div>
+        <h2 class="detail-title"></h2>
+        <dl class="detail-grid">
+          <div>
+            <dt>目標</dt>
+            <dd class="detail-goal"></dd>
+          </div>
+          <div>
+            <dt>結果</dt>
+            <dd class="detail-result"></dd>
+          </div>
+          <div>
+            <dt>改善点</dt>
+            <dd class="detail-improvement"></dd>
+          </div>
+        </dl>
+        <div class="detail-actions">
+          <button class="secondary-action detail-edit-button" type="button">編集</button>
+          <button class="danger-action detail-delete-button" type="button">削除</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="empty-template">
+      <div class="empty-state">
+        <p class="empty-title">記録はまだありません</p>
+        <p>新規記録から、今日の成果を残せます。</p>
+      </div>
+    </template>
+
+    <template id="form-template">
+      <form class="record-form" id="record-form">
+        <div class="form-header">
+          <div>
+            <p class="panel-label">Entry</p>
+            <h2 id="form-title">新規記録</h2>
+          </div>
+          <button class="icon-button" id="close-form-button" type="button" aria-label="閉じる">×</button>
+        </div>
+
+        <label>
+          <span>カテゴリー</span>
+          <select id="category-input" name="category" required>
+            <option value="料理">料理</option>
+            <option value="運動">運動</option>
+            <option value="ゲーム">ゲーム</option>
+            <option value="学習">学習</option>
+            <option value="仕事">仕事</option>
+            <option value="その他">その他</option>
+          </select>
+        </label>
+
+        <label>
+          <span>タイトル</span>
+          <input id="title-input" name="title" type="text" placeholder="タコライス" required />
+        </label>
+
+        <label>
+          <span>目標</span>
+          <textarea id="goal-input" name="goal" placeholder="上手くつくる" required></textarea>
+        </label>
+
+        <label>
+          <span>結果</span>
+          <textarea id="result-input" name="result" placeholder="しょっぱくなった" required></textarea>
+        </label>
+
+        <label>
+          <span>改善点</span>
+          <textarea id="improvement-input" name="improvement" placeholder="少しずつ塩を加える" required></textarea>
+        </label>
+
+        <label>
+          <span>日付</span>
+          <input id="date-input" name="date" type="date" readonly />
+        </label>
+
+        <div class="form-actions">
+          <button class="secondary-action" id="cancel-form-button" type="button">キャンセル</button>
+          <button class="primary-action" type="submit">保存</button>
+        </div>
+      </form>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
